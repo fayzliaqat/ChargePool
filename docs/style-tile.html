@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChargePool style tile</title>
+  <link rel="stylesheet" href="../src/site.css">
+  <style>
+    .tile { padding-block: 32px; }
+    .tile h1 { font-size: clamp(38px, 7vw, 78px); font-weight: 400; line-height: 1; letter-spacing: -.06em; margin-block: 12px; }
+    .tile h2 { margin-block: 24px 8px; }
+    .swatches { display: flex; flex-wrap: wrap; padding: 0; margin: 0; gap: 9px; list-style: none; }
+    .swatches li { width: 138px; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+    .swatches i { display: block; height: 38px; background: var(--swatch); }
+    .swatches span { display: block; padding: 6px; font-size: 13px; }
+    .tile .hero-visual { max-width: 440px; margin-top: 25px; min-height: 0; padding: 22px; }
+  </style>
+</head>
+<body class="site">
+  <main class="site-wrap tile">
+    <p class="site-brand"><span class="site-mark" aria-hidden="true">↯</span>ChargePool</p>
+    <h1>Every charge. Accounted for.</h1>
+    <p>Georgia throughout the site. Use size and weight to distinguish headlines, labels and numbers.</p>
+    <h2>Palette</h2>
+    <ul class="swatches">
+      <li><i style="--swatch:var(--paper)"></i><span>Paper #F4F3ED</span></li>
+      <li><i style="--swatch:var(--surface)"></i><span>Receipt #FFFDF7</span></li>
+      <li><i style="--swatch:var(--forest)"></i><span>Forest #112D23</span></li>
+      <li><i style="--swatch:var(--green)"></i><span>Green #176347</span></li>
+      <li><i style="--swatch:var(--lime)"></i><span>Lime #D6EEA8</span></li>
+    </ul>
+  <div class="hero-visual">
+      <div class="hero-illustration"><img src="../src/assets/ev-charge-doodle.webp" width="1120" height="528" alt="Sage green electric car plugged into a charging station, drawn in ink and watercolor" /></div>
+      <div class="hero-money">
+        <div class="hero-card-head"><span>Driver pays up front</span><span class="hero-stamp">Example</span></div>
+        <strong class="hero-total">600 <small>credits</small></strong>
+        <div class="hero-route" aria-hidden="true"><i></i></div>
+        <div class="hero-split"><div><strong>420</strong><span>Charging bill</span></div><div><strong>180</strong><span>Back to driver</span></div></div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

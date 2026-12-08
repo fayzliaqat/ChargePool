@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f3ed" />
+  <meta name="description" content="See how ChargePool splits the cost of a charging session, returns unused credits, and checks the receipt." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ChargePool — Every charge. Accounted for." />
+  <meta property="og:description" content="Follow an EV charging payment from the driver's deposit to a receipt everyone can check." />
+  <title>ChargePool — Every charge. Accounted for.</title>
+  <link rel="stylesheet" href="/src/site.css" />
+</head>
+<body class="site">
+  <a class="site-skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-wrap header-inner">
+      <a class="site-brand" href="/" aria-label="ChargePool home"><span class="site-mark" aria-hidden="true">↯</span>ChargePool</a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu" hidden>Menu <span aria-hidden="true">☰</span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#story">How it works</a>
+        <a href="#example">See the split</a>
+        <a class="site-button site-button-small" href="/demo/">Open demo <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="site-wrap site-hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <h1 id="hero-title">Every charge.<br />Accounted for.</h1>
+        <p class="hero-intro">See what a driver pays to charge, who gets paid, and how much goes back to the driver.</p>
+        <div class="hero-actions">
+          <a class="site-button" href="/demo/">Open demo <span aria-hidden="true">↗</span></a>
+          <a class="site-text-link" href="#story">Follow a payment <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-illustration">
+          <img src="/src/assets/ev-charge-doodle.webp" width="1120" height="528" fetchpriority="high" alt="Hand-drawn electric car plugged into a charging station" />
+        </div>
+        <div class="hero-money">
+          <div class="hero-card-head"><span>Driver pays up front</span><span class="hero-stamp">Example</span></div>
+          <strong class="hero-total">600 <small>credits</small></strong>
+          <div class="hero-route" aria-hidden="true"><i></i></div>
+          <div class="hero-split">
+            <div><strong>420</strong><span>Charging bill</span></div>
+            <div><strong>180</strong><span>Back to driver</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="story" data-story aria-labelledby="story-title">
+      <div class="story-stage" data-stage>
+        <div class="site-wrap stage-inner">
+          <div class="stage-head">
+            <h2 id="story-title">Follow the money</h2>
+            <a href="#example" class="stage-skip">Skip to the example <span aria-hidden="true">↓</span></a>
+          </div>
+          <article class="story-step" data-chapter="deposit">
+            <div class="chapter-copy">
+              <p class="chapter-label">Deposit</p>
+              <h3>The driver agrees to the price.</h3>
+              <p>The driver locks 600 credits before charging. ChargePool keeps the agreed rate on record and holds the deposit until the bill is ready.</p>
+            </div>
+            <div class="diagram">
+              <div class="diagram-surface">
+                <div class="diagram-heading">
+                  <h4>Where the deposit goes</h4>
+                  <span class="diagram-doodle doodle-charge" aria-hidden="true">
+                    <i class="charge-station"></i><i class="charge-cable"></i><i class="charge-plug"></i>
+                  </span>
+                </div>
+                <div class="deposit-flow">
+                  <div class="flow-card"><span class="draw-wallet" aria-hidden="true"></span><b>Driver</b><small>Confirms the rate</small></div>
+                  <div class="transfer">
+                    <span>600 credits</span>
+                    <div class="transfer-line" aria-hidden="true"><i></i><b></b></div>
+                  </div>
+                  <div class="flow-card"><span class="draw-lock" aria-hidden="true"></span><b>ChargePool</b><small>Holds the deposit</small></div>
+                </div>
+                <p class="diagram-note">The agreed price stays with this session.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-step" data-chapter="review">
+            <div class="chapter-copy">
+              <p class="chapter-label">Bill check</p>
+              <h3>The driver can check the bill.</h3>
+              <p>ChargePool uses the recorded energy, time and agreed rates to work out the bill. If the driver disputes the reading, the money stays on hold for review.</p>
+            </div>
+            <div class="diagram">
+              <div class="diagram-surface">
+                <div class="diagram-heading">
+                  <h4>How the bill adds up</h4>
+                  <span class="diagram-doodle doodle-meter" aria-hidden="true">
+                    <i class="meter-battery"><b></b></i><i class="meter-tick"></i><i class="meter-tick"></i><i class="meter-tick"></i>
+                  </span>
+                </div>
+                <div class="math-tiles">
+                  <div class="math-card"><span>Electricity</span><strong>300</strong><small>6 kWh × 50 credits</small></div>
+                  <span class="math-sign" aria-hidden="true">+</span>
+                  <div class="math-card"><span>Service</span><strong>120</strong><small>60 min × 2 credits</small></div>
+                </div>
+                <div class="diagram-result"><span>Bill to review</span><strong>420 credits</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-step" data-chapter="settle">
+            <div class="chapter-copy">
+              <p class="chapter-label">Payment and refund</p>
+              <h3>Each share goes to the right place.</h3>
+              <p>Once the bill can be settled, ChargePool sets aside each share. The driver can take back the 180 unused credits.</p>
+            </div>
+            <div class="diagram">
+              <div class="diagram-surface">
+                <div class="diagram-heading">
+                  <h4>From a 600-credit deposit</h4>
+                  <span class="diagram-doodle doodle-split" aria-hidden="true">
+                    <i class="split-origin"></i><i class="split-path bill-path"></i><i class="split-path refund-path"></i>
+                  </span>
+                </div>
+                <div class="split-labels"><span><strong>420</strong> bill</span><span><strong>180</strong> refund</span></div>
+                <div class="split-bar" aria-hidden="true"><div><i></i><i></i></div></div>
+                <dl class="share-list">
+                  <div><dt>Electricity supplier</dt><dd>300</dd></div>
+                  <div><dt>Charger owner</dt><dd>54</dd></div>
+                  <div><dt>Parking host</dt><dd>36</dd></div>
+                  <div><dt>Repairs fund</dt><dd>18</dd></div>
+                  <div><dt>Platform fee</dt><dd>12</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-step" data-chapter="verify">
+            <div class="chapter-copy">
+              <p class="chapter-label">Receipt check</p>
+              <h3>Anyone can check the receipt.</h3>
+              <p>Compare the receipt with the record saved on the blockchain. Change the energy from 6 to 7 kWh and the edited receipt fails the check.</p>
+            </div>
+            <div class="diagram">
+              <div class="diagram-surface">
+                <div class="diagram-heading">
+                  <h4>Compare with the saved record</h4>
+                  <span class="diagram-doodle doodle-scan" aria-hidden="true">
+                    <i class="scan-sheet"></i><i class="scan-line"></i><i class="scan-stamp"></i>
+                  </span>
+                </div>
+                <div class="receipt-comparison">
+                  <div><span class="draw-paper" aria-hidden="true"></span><div><b>Original receipt</b><small>6 kWh</small></div><strong class="receipt-verdict match">Matches</strong></div>
+                  <div><span class="draw-paper" aria-hidden="true"></span><div><b>Edited receipt</b><small>7 kWh</small></div><strong class="receipt-verdict mismatch">Doesn't match</strong></div>
+                </div>
+                <p class="diagram-note">The saved record lets you spot a change.</p>
+              </div>
+            </div>
+          </article>
+          <div class="stage-progress" aria-hidden="true"><span data-progress></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="example" class="site-wrap example" aria-labelledby="example-title">
+      <div class="example-copy">
+        <h2 id="example-title">A bill you can explain.</h2>
+        <p>Try a 60-minute charge with a deposit of 600 credits. You'll see the 420-credit bill, the partner shares and the 180 credits that go back to the driver.</p>
+        <a class="site-button" href="/demo/">Open demo <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="example-table">
+        <table>
+          <caption>Where the 600 credits go</caption>
+          <thead><tr><th scope="col">Who gets it</th><th scope="col">Credits</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Electricity supplier</th><td>300</td></tr>
+            <tr><th scope="row">Platform fee</th><td>12</td></tr>
+            <tr><th scope="row">Repairs fund</th><td>18</td></tr>
+            <tr><th scope="row">Charger owner</th><td>54</td></tr>
+            <tr><th scope="row">Parking host</th><td>36</td></tr>
+            <tr class="example-refund"><th scope="row">Back to driver</th><td>180</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total deposit</th><td>600</td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-wrap"><a class="site-brand" href="/"><span class="site-mark" aria-hidden="true">↯</span>ChargePool</a></div>
+  </footer>
+  <script type="module" src="/src/site.js"></script>
+</body>
+</html>

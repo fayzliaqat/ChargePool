@@ -1,0 +1,15 @@
+.site {
+  --paper: #f4f3ed;
+  --surface: #fffdf7;
+  --ink: #172c23;
+  --muted: #465c50;
+  --green: #176347;
+  --forest: #112d23;
+  --lime: #d6eea8;
+  --line: #cdd7c8;
+  --typeface: Georgia, "Times New Roman", serif;
+  --site-header: 68px;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.55 var(--typeface);
+}

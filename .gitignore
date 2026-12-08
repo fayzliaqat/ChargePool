@@ -1,0 +1,11 @@
+node_modules/
+dist/
+artifacts/
+cache/
+runtime/
+.env
+.env.*
+*.log
+public/media/story/
+docs/media/charging-bay-master.png
+docs/media/charging-bay-motion.mp4

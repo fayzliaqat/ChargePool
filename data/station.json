@@ -1,0 +1,17 @@
+{
+  "id": "lahore-jt-01",
+  "name": "Aramco Charging Station, Johar Town",
+  "kind": "public",
+  "area": "Johar Town, Lahore",
+  "connector": "Type 2 AC",
+  "powerKw": 7,
+  "energyRate": "50",
+  "serviceRate": "2",
+  "commissionBps": 1000,
+  "reserveBps": 1500,
+  "partners": [
+    { "name": "Charger owner", "shareBps": 6000 },
+    { "name": "Parking host", "shareBps": 4000 }
+  ],
+  "approvalThreshold": 2
+}

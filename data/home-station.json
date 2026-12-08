@@ -1,0 +1,17 @@
+{
+  "id": "lahore-home-595",
+  "name": "House No. 595, Sector A1",
+  "kind": "home",
+  "area": "Lahore",
+  "connector": "Type 2 AC",
+  "powerKw": 7,
+  "energyRate": "60",
+  "serviceRate": "2",
+  "commissionBps": 1000,
+  "reserveBps": 1500,
+  "partners": [
+    { "name": "Charger owner", "shareBps": 6000 },
+    { "name": "Parking host", "shareBps": 4000 }
+  ],
+  "approvalThreshold": 2
+}
