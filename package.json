@@ -6,10 +6,13 @@
   "engines": { "node": ">=22 <25" },
   "scripts": {
     "start": "node scripts/start.cjs",
+    "start:cloud": "node --max-old-space-size=144 scripts/start.cjs --cloud",
     "build": "vite build",
+    "build:vercel": "vite build --mode vercel",
     "compile": "hardhat compile",
     "test": "hardhat test",
-    "test:browser": "node scripts/browser-check.cjs"
+    "test:browser": "node scripts/browser-check.cjs",
+    "test:cloud": "node scripts/cloud-check.cjs"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.2.0",

@@ -21,6 +21,30 @@ Open **http://127.0.0.1:4173** and choose **Follow a payment** to see the four d
 
 The local server signs using Hardhat development accounts. The dashboard switches roles by calling those separate accounts. The server and RPC bind to loopback because anyone who can reach the demo adapter can exercise its wallet roles and advance the clock. Run this setup on your own machine.
 
+## Deploy on Render Free and Vercel
+
+Vercel serves the public landing page. **Open demo** redirects the browser to Render, where the React dashboard and Express API share one origin. Render runs a single private Hardhat RPC on `127.0.0.1` and creates both station ledgers before the service becomes ready.
+
+1. **Render** — Connect GitHub and import this repository from **New → Blueprint**. Select branch `main` and apply [`render.yaml`](render.yaml). When prompted, enter a strong, unique `DEMO_PASSWORD` in Render. Configure the repository connection to allow access to the private repo if the GitHub authorization screen asks.
+2. If you create the service manually instead, use **New → Web Service**. Choose **Node**, branch `main`, root directory blank, and instance type **Free**. Use the settings below.
+3. Wait for Render to go live. Open its **actual service URL** with `/healthz` appended. Expected response is `{"status":"ok"}`. Open `/demo/`, enter the demo password, and check that the two stations load. On first access, a free service may need time to wake.
+4. **Vercel** — In your existing Vercel project, set **Settings → Environment Variables → `RENDER_DEMO_URL`** to the HTTPS origin copied from Render. Use the origin only, without `/demo/`. Add it to **Production**, and to **Preview** if you want preview deployments to open the demo. Use the **Vite** preset and root directory blank. [`vercel.json`](vercel.json) sets the build command to `npm run build:vercel` and output directory to `dist`. Remove conflicting dashboard overrides and redeploy the latest `main`.
+5. Open the Vercel landing page and choose **Open demo**. It should redirect to the Render password form and then open both stations. Keep the demo password on Render and share it separately with authorized demo users.
+
+| Render setting | Value |
+|---|---|
+| Build command | `npm ci --include=dev --no-audit --no-fund && npm run compile && npm run build` |
+| Start command | `npm run start:cloud` |
+| Health check path | `/healthz` |
+| `NODE_VERSION` | `22.22.0` |
+| `DEMO_PASSWORD` | Required secret, stored only on Render |
+| `PORT` / `RENDER_EXTERNAL_URL` | Set automatically by Render |
+| `DEMO_ORIGIN` | Optional HTTPS origin of your Render custom domain. Leave unset when using the default Render URL. |
+
+Vercel only needs `RENDER_DEMO_URL`. It does not need the password, a blockchain URL or any wallet keys.
+
+Both stations use demo credits. The hosted password gives access to the shared demo roles. Login sessions expire after six hours or on a server restart. On a Render Free restart, redeploy or idle spin-down, both ledgers and receipt batches start fresh and the driver receives 10,000 credits per station again. The start command uses the build output and contract artifacts, so it skips rebuilding at startup. See [Render's Free service behavior](https://render.com/docs/free) and [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite).
+
 ## Choose a station
 
 | Setup | Example energy rate | Example service fee |
@@ -108,6 +132,8 @@ npm run test:browser
 Add `-- --screenshots` to the second command to recapture images in `docs/screenshots`. The check creates sessions and changes local chain state.
 
 Run `node scripts/story-check.cjs` against the running app to check the homepage, scroll chapters, navigation and failure fallbacks without changing the ledger.
+
+To test the hosted settings locally, run `npm run compile`, `npm run build`, then `npm run test:cloud` after installing Playwright Chromium. The cloud check starts a separate service, runs the full password-protected browser workflow, then restarts it and checks fresh wallets and credits.
 
 ### Screenshots
 

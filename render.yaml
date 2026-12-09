@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: chargepool
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev --no-audit --no-fund && npm run compile && npm run build
+    startCommand: npm run start:cloud
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22.22.0"
+      - key: DEMO_PASSWORD
+        sync: false

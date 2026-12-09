@@ -3,7 +3,7 @@ const path = require("node:path");
 const { mkdir } = require("node:fs/promises");
 const { chromium } = require("playwright");
 
-const base = `http://127.0.0.1:${process.env.CHARGEPOOL_PORT || 4173}`;
+const base = process.env.CHARGEPOOL_URL || `http://127.0.0.1:${process.env.CHARGEPOOL_PORT || 4173}`;
 const screenshotDir = path.join(__dirname, "../docs/screenshots");
 const snapshots = process.argv.includes("--screenshots");
 const publicStation = "lahore-jt-01";
@@ -15,33 +15,42 @@ function stateUrl(station) {
   return url;
 }
 
-async function ledger(station) {
-  const response = await fetch(stateUrl(station));
-  assert.equal(response.status, 200);
-  const data = await response.json();
-  assert.equal(data.totals.balanced, true);
-  return data;
-}
-
 async function main() {
-  const initial = await ledger();
-  const homeInitial = await ledger(homeStation);
-  assert.equal(initial.sessions.length, 0, "Start a fresh local instance before the browser check.");
-  assert.equal(homeInitial.sessions.length, 0, "The home charging ledger must also be fresh.");
-  assert.equal(initial.station.id, publicStation);
-  assert.equal(initial.station.name, "Aramco Charging Station, Johar Town");
-  assert.equal(homeInitial.station.id, homeStation);
-  assert.equal(homeInitial.station.name, "House No. 595, Sector A1");
-  assert.notEqual(initial.contractAddress, homeInitial.contractAddress);
-  assert.notEqual(initial.tokenAddress, homeInitial.tokenAddress);
-  const invalidStation = await fetch(stateUrl("unknown-station"));
-  assert.ok([400, 404].includes(invalidStation.status), "Unknown stations must not fall back to another ledger.");
   if (snapshots) await mkdir(screenshotDir, { recursive: true });
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await browser.newPage({ viewport: { width: 1380, height: 1000 } });
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
+    await page.goto(base + "/demo/");
+    if (new URL(page.url()).pathname === "/login") {
+      assert.ok(process.env.DEMO_PASSWORD, "Set DEMO_PASSWORD in the test environment to open the demo.");
+      await page.getByLabel("Password", { exact: true }).fill(process.env.DEMO_PASSWORD);
+      await page.getByRole("button", { name: "Open demo", exact: true }).click();
+    }
+    await page.getByRole("heading", { name: "Start a session", exact: true }).waitFor();
+    // Use the page's same-origin requests so a protected demo keeps its session cookie.
+    const readState = station => page.evaluate(async url => {
+      const response = await fetch(url);
+      return { status: response.status, data: await response.json() };
+    }, stateUrl(station).href);
+    const ledger = async station => {
+      const { status, data } = await readState(station);
+      assert.equal(status, 200);
+      assert.equal(data.totals.balanced, true);
+      return data;
+    };
+    const initial = await ledger();
+    const homeInitial = await ledger(homeStation);
+    assert.equal(initial.sessions.length, 0, "Start a fresh instance before the browser check.");
+    assert.equal(homeInitial.sessions.length, 0, "The home charging ledger must also be fresh.");
+    assert.equal(initial.station.id, publicStation);
+    assert.equal(initial.station.name, "Aramco Charging Station, Johar Town");
+    assert.equal(homeInitial.station.id, homeStation);
+    assert.equal(homeInitial.station.name, "House No. 595, Sector A1");
+    assert.notEqual(initial.contractAddress, homeInitial.contractAddress);
+    assert.notEqual(initial.tokenAddress, homeInitial.tokenAddress);
+    assert.equal((await readState("unknown-station")).status, 404);
     const button = name => page.getByRole("button", { name, exact: true });
     const first = () => page.locator(".session").first();
     const wait = text => page.getByText(text, { exact: true }).first().waitFor();
@@ -69,8 +78,6 @@ async function main() {
       await first().getByRole("button", { name: "Submit reading", exact: true }).click();
     };
 
-    await page.goto(base + "/demo/");
-    await wait("Start a session");
     assert.equal(await stationPicker.getAttribute("aria-label"), "Charging station: " + initial.station.name);
     await fund();
     let state = await ledger();

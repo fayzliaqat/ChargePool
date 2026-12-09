@@ -8,6 +8,7 @@ const {
 const defaultStation = require("../data/station.json");
 const homeStation = require("../data/home-station.json");
 const { receiptFor, receiptHash, buildTree } = require("./evidence.cjs");
+const { createDemoAccess } = require("./demo-auth.cjs");
 
 const project = path.resolve(__dirname, "..");
 const units = value => formatUnits(value, 18);
@@ -272,7 +273,7 @@ async function deployStation({ station, provider, signers, addresses }) {
   return { state, actions, contractInterface: pool.interface };
 }
 
-async function startServer({ rpc, port }) {
+async function startServer({ rpc, port, host = "127.0.0.1", cloud = false, access = createDemoAccess({ port, cloud }) }) {
   const provider = new JsonRpcProvider(rpc, 31337, { staticNetwork: true, cacheTimeout: -1 });
   const signers = {};
   const addresses = {};
@@ -294,7 +295,7 @@ async function startServer({ rpc, port }) {
 
   const app = express();
   app.disable("x-powered-by");
-  app.use(express.json({ limit: "16kb" }));
+  access.install(app);
   app.use("/api", (request, response, next) => {
     const id = request.query.station ?? defaultStation.id;
     const ledger = ledgers.get(id);
@@ -304,13 +305,17 @@ async function startServer({ rpc, port }) {
   });
   app.get("/api/state", async (_, response) => response.json(await response.locals.ledger.state()));
   let queue = Promise.resolve();
-  app.post("/api/:action", async (request, response) => {
+  app.post("/api/:action", (request, response, next) => {
+    if (!access.acceptsWrite(request) || !request.is("application/json")) {
+      return response.status(403).json({ error: "Open the demo site to perform this action." });
+    }
+    if (!Object.hasOwn(response.locals.ledger.actions, request.params.action)) {
+      return response.status(404).json({ error: "Demo action not found." });
+    }
+    next();
+  }, express.json({ limit: "16kb" }), async (request, response) => {
     const action = request.params.action;
     const { actions } = response.locals.ledger;
-    const origin = request.get("origin");
-    if ((origin && origin !== `http://127.0.0.1:${port}` && origin !== `http://localhost:${port}`)
-        || !request.is("application/json")) return response.sendStatus(403);
-    if (!Object.hasOwn(actions, action)) return response.sendStatus(404);
     // Serialize writes so two clicks cannot race a wallet nonce.
     const job = queue.then(async () => {
       const result = await actions[action](request.body || {});
@@ -320,9 +325,16 @@ async function startServer({ rpc, port }) {
     queue = job.catch(() => {});
     response.json(await job);
   });
+  app.use("/api", (_, response) => response.status(404).json({ error: "Demo endpoint not found." }));
   app.use(express.static(path.join(project, "dist")));
-  app.use((error, _, response, next) => {
+  app.use((error, request, response, next) => {
     if (response.headersSent) return next(error);
+    if (error.type === "entity.parse.failed" || error.type === "entity.too.large" || error.type === "parameters.too.many") {
+      const status = error.status === 413 ? 413 : 400;
+      const message = status === 413 ? "Request body is too large." : "Request body is invalid.";
+      if (request.path === "/login") return response.status(status).type("text").send(message);
+      return response.status(status).json({ error: message });
+    }
     let message = error.reason || error.shortMessage || error.message;
     if (error.data) {
       const data = typeof error.data === "string" ? error.data : error.data.data;
@@ -332,8 +344,11 @@ async function startServer({ rpc, port }) {
     response.status(400).json({ error: String(message).slice(0, 300) });
   });
   return new Promise((resolve, reject) => {
-    const server = app.listen(port, "127.0.0.1", () => resolve(server));
-    server.on("error", reject);
+    const server = app.listen(port, host, () => resolve(server));
+    server.once("error", error => {
+      provider.destroy();
+      reject(error);
+    });
     server.on("close", () => provider.destroy());
   });
 }
