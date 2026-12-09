@@ -2,9 +2,17 @@
 
 Pick an EV charger in Lahore, approve a rate, and follow the test payment from deposit to bill, payouts and refund. ChargePool uses Solidity for the settlement rules and a React dashboard for running the charging demo.
 
-![ChargePool station picker showing the Aramco station and example home charger](docs/screenshots/07-station-picker.png)
-
 Semester project for **IT461 — Blockchain Technology and Applications, A1**, University of Management and Technology, Lahore.
+
+[Visit the landing page](https://chargepool.vercel.app/) · [Run locally](#run-locally) · [Demo screenshots](#demo-screenshots)
+
+## Landing page
+
+![ChargePool homepage with an illustrated EV at a charging station](docs/screenshots/landing-hero.webp)
+
+![The bill review chapter showing electricity and service charges](docs/screenshots/landing-workflow.webp)
+
+![The landing page explaining how the charging bill, payouts and refund add up](docs/screenshots/landing-settlement.webp)
 
 ## Run locally
 
@@ -135,7 +143,9 @@ Run `node scripts/story-check.cjs` against the running app to check the homepage
 
 To test the hosted settings locally, run `npm run compile`, `npm run build`, then `npm run test:cloud` after installing Playwright Chromium. The cloud check starts a separate service, runs the full password-protected browser workflow, then restarts it and checks fresh wallets and credits.
 
-### Screenshots
+## Demo screenshots
+
+![ChargePool station picker showing the Aramco station and example home charger](docs/screenshots/07-station-picker.png)
 
 ![A funded charging session](docs/screenshots/01-funded-session.png)
 
@@ -151,7 +161,7 @@ To test the hosted settings locally, run `npm run compile`, `npm run build`, the
 
 [Mobile view of the home charger](docs/screenshots/08-home-mobile.png)
 
-### Technical references
+## Technical references
 
 - [EIP-712 typed structured data signing](https://eips.ethereum.org/EIPS/eip-712)
 - [OpenZeppelin Contracts cryptography utilities](https://docs.openzeppelin.com/contracts/5.x/api/utils/cryptography)
